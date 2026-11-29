@@ -417,7 +417,9 @@ async function writeVideo(ink, routes) {
   for (let i = 0; i < FRAMES; i++) {
     const frame = renderFrame(ink, routes, i / FRAMES);
     if (i === 0) writeStill(frame, path.join(PUBLIC, "auth-background-poster.webp"));
-    if (!encoder.stdin.write(frame)) await once(encoder.stdin, "drain");
+    // Older Node streams reject a Uint8ClampedArray; this view doesn't copy it.
+    const chunk = Buffer.from(frame.buffer, frame.byteOffset, frame.byteLength);
+    if (!encoder.stdin.write(chunk)) await once(encoder.stdin, "drain");
     if (i % FPS === 0) console.log(`${i}/${FRAMES}`);
   }
   encoder.stdin.end();
