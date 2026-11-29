@@ -127,3 +127,65 @@
     @apply font-sans;
   }
 }
+
+/*
+  Clerk widgets on the login and sign-up pages. Clerk injects unlayered styles,
+  so these rules stay outside @layer too; the .auth-form prefix outranks them.
+*/
+.auth-form .cl-cardBox {
+  /* Clerk's outer box defaults to 12px, which shows behind the 24px card. */
+  border-radius: 24px;
+  transition: box-shadow 300ms ease-out;
+}
+
+.auth-form :is(.cl-socialButtonsBlockButton, .cl-formButtonPrimary) {
+  transition:
+    background-color 200ms ease-out,
+    box-shadow 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.auth-form .cl-buttonArrowIcon {
+  transition: transform 200ms ease-out;
+}
+
+/* Skip touch screens, where :hover sticks after a tap. */
+@media (hover: hover) {
+  .auth-form .cl-cardBox:hover {
+    box-shadow:
+      0 0 0 1px rgb(10 11 13 / 0.07),
+      0 8px 20px rgb(10 11 13 / 0.08),
+      0 24px 48px -8px rgb(10 11 13 / 0.22);
+  }
+
+  .auth-form .cl-socialButtonsBlockButton:hover:not(:disabled, :focus-visible) {
+    background-color: var(--color-surface-soft);
+    box-shadow:
+      0 0 0 1px rgb(10 11 13 / 0.16),
+      0 4px 10px -2px rgb(10 11 13 / 0.12);
+  }
+
+  .auth-form .cl-formFieldInput:hover:not(:disabled, :focus, [aria-invalid="true"]) {
+    box-shadow: 0 0 0 1px rgb(10 11 13 / 0.28);
+  }
+
+  .auth-form .cl-formButtonPrimary:hover:not(:disabled) {
+    background-color: var(--color-primary-active);
+  }
+
+  .auth-form .cl-formButtonPrimary:hover:not(:disabled, :focus-visible) {
+    box-shadow:
+      0 0 0 1px var(--color-primary-active),
+      0 6px 16px -4px rgb(0 82 255 / 0.45);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .auth-form :is(.cl-socialButtonsBlockButton, .cl-formButtonPrimary):hover:not(:disabled, :active) {
+    transform: translateY(-1px);
+  }
+
+  .auth-form .cl-formButtonPrimary:hover:not(:disabled) .cl-buttonArrowIcon {
+    transform: translateX(3px);
+  }
+}
